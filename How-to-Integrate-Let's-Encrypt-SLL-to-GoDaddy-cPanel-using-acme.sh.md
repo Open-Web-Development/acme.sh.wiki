@@ -20,26 +20,38 @@ you can download the PuTTY from,
 
 
 
+### 1. Downloads "acme.sh" from git to your server and  Install from git.
+ Run below comments from root folder after login using **PuTTY **
+
+***
+ >  `git clone https://github.com/Open-Web-Development/acme.sh.git`
+
+ >  `cd ./acme.sh`
+
+ >  `./acme.sh --install`
+***
 
 
-Official site:
-https://github.com/acmesh-official/ac...
 
-1. acme.sh Install from git
 
-   ` git clone https://github.com/acmesh-official/ac...
-    cd ./acme.sh```
-    ./acme.sh --install`
+### 2. Issue a Certificate
+Triger following command, such that Let's Encrypt shall issue a SSL certificate, required to make your website secure using https.
+___
+> `acme.sh --issue -d example.com -d www.example.com -w /home/example/public_html`
+___
 
-2. Just issue a cert
 
-`acme.sh --issue -d ratingbazaar.com -d www.ratingbazaar.com -w /home/lmb1qouswwc9/public_html`
 
-3. Automatically Install Certificate, Also it will automatically renewed after 60 or 90 days(depend on config | optional)
+### 3. Automatically Install Certificate, 
+ Also it will automatically renewed after 60 or 90 days(depend on config | optional)
 
-`acme.sh --install-cert -d ratingbazaar.com \
+___
+
+> `acme.sh --install-cert -d ratingbazaar.com \
 --ca-file ca.cer \
 --cert-file      ratingbazaar.com.cer  \
 --key-file       ratingbazaar.com.key \
 --fullchain-file fullchain.cer \
---reloadcmd     "service apache2 force-reload"`
+--reloadcmd     "service apache2 force-reload" `
+
+___
