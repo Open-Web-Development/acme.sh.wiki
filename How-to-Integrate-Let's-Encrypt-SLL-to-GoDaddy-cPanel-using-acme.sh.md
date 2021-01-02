@@ -93,7 +93,7 @@ acme.sh --install-cert -d example.com \
 4. Click view for all below files and keep open in separate tabs.
 ![Path](https://github.com/Open-Web-Development/Wiki_Images/blob/main/acme_Wiki/Folder%20Path.png)
 
-5. Open the fields where we and input the required keys for SSL, as shone below
+5. Open the fields where we inputs the required keys for SSL, as shone below
 
 ![SSL key](https://github.com/Open-Web-Development/Wiki_Images/blob/main/acme_Wiki/SSL_Selection.png)
 
