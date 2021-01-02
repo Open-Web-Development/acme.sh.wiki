@@ -21,7 +21,7 @@ you can download the PuTTY from,
 
 
 ### 1. Downloads "acme.sh" from git to your server and  Install from git.
- Run below comments from root folder after login using **PuTTY **
+ Run below comments from root folder after login using **PuTTY**
 
 ```bash
 git clone https://github.com/Open-Web-Development/acme.sh.git
@@ -42,9 +42,14 @@ All certs will be placed in this folder too.
 
 ### 2. Issue a Certificate
 Triger following command, such that Let's Encrypt shall issue a SSL certificate, required to make your website secure using https.
-___
-> `acme.sh --issue -d example.com -d www.example.com -w /home/example/public_html`
-___
+
+1. Please give full path where website is hosted, after -w option.
+2. Please give all domains and subdomain names after -d option, It's better to provide name of naked domain name (like example.com) also...
+3. Here I am using **Webroot mode** , for other options please refer Link:- https://github.com/acmesh-official/acme.sh/wiki/How-to-issue-a-cert
+
+```bash
+ acme.sh --issue -d example.com -d www.example.com -w /home/example/public_html
+```
 
 
 
