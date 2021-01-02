@@ -58,7 +58,7 @@ Triger following command, such that Let's Encrypt shall issue a SSL certificate,
 ### 3. Install Certificate to to Apache, 
 1. Hear I am explaining only about one used in GoDaddy cPanel and is Apache server, for Nginx pleaser refer general guideline in link:- https://github.com/Open-Web-Development/acme.sh/blob/master/README.md 
 2. You **MUST use below command** to copy the Certificate to the target files, **DO NOT use the Certificate** files in `~/.acme.sh/` folder, they are for internal use only, the folder structure may change in the future.
-3. Also it will automatically renewed after 60 or 90 days(depend on config | optional). **This point is Not sure whether work GoDaddy (Till date), For most of the shared hosting toot access is not present for triggers `reloadcmd` option.. So any way try and follow next manual part (In 4th) there it will work.  
+3. Also it will automatically renewed after 60 or 90 days(depend on config | optional). **This point is Not sure whether work GoDaddy (Till date), For most of the shared hosting root access is not present for triggers `reloadcmd` option.. So any way try and follow next manual part (In 4th) there it will work.  
 
 ```bash
 acme.sh --install-cert -d example.com \
