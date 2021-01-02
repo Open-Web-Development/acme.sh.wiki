@@ -49,6 +49,8 @@ Triger following command, such that Let's Encrypt shall issue a SSL certificate,
 4. The parameter after **-w** option is the web root folder where you host your website files. You *MUST have write access* to this folder.
 5. The certs shall be placed in `~/.acme.sh/example.com/ ` folder ( newly created)
 
+6. **MUST Close the putty and reopen if you do not do so will get an error.** 
+
 ```bash
  acme.sh --issue -d example.com -d www.example.com -w /home/example/public_html
 ```
