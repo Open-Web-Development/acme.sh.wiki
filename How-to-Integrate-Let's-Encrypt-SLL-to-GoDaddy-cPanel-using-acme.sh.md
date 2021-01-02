@@ -23,13 +23,19 @@ you can download the PuTTY from,
 ### 1. Downloads "acme.sh" from git to your server and  Install from git.
  Run below comments from root folder after login using **PuTTY **
 
-***
- >  `git clone https://github.com/Open-Web-Development/acme.sh.git`
+```bash
+git clone https://github.com/Open-Web-Development/acme.sh.git
+cd ./acme.sh
+./acme.sh --install
+```
 
- >  `cd ./acme.sh`
+The installer will perform 3 actions:
 
- >  `./acme.sh --install`
-***
+1. Create and copy `acme.sh` to your home dir (`$HOME`): `~/.acme.sh/`.
+All certs will be placed in this folder too.
+2. Create alias for: `acme.sh=~/.acme.sh/acme.sh`.
+3. Create daily cron job to check and renew the certs if needed.
+
 
 
 
