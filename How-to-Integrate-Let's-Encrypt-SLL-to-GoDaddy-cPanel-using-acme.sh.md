@@ -43,9 +43,11 @@ All certs will be placed in this folder too.
 ### 2. Issue a Certificate
 Triger following command, such that Let's Encrypt shall issue a SSL certificate, required to make your website secure using https.
 
-1. Please give full path where website is hosted, after -w option.
-2. Please give all domains and subdomain names after -d option, It's better to provide name of naked domain name (like example.com) also...
+1. Please give full path where website is hosted, after **-w** option.
+2. Please give all domains and subdomain names after **-d** option, It's better to provide name of naked domain name (_like example.com_) also...
 3. Here I am using **Webroot mode** , for other options please refer Link:- https://github.com/acmesh-official/acme.sh/wiki/How-to-issue-a-cert
+4. The parameter after **-w** option is the web root folder where you host your website files. You *MUST have write access* to this folder.
+5. The certs shall be placed in `~/.acme.sh/example.com/ ` folder ( newly created)
 
 ```bash
  acme.sh --issue -d example.com -d www.example.com -w /home/example/public_html
@@ -53,16 +55,17 @@ Triger following command, such that Let's Encrypt shall issue a SSL certificate,
 
 
 
-### 3. Automatically Install Certificate, 
- Also it will automatically renewed after 60 or 90 days(depend on config | optional)
+### 3. Install Certificate to to Apache, 
+1. Hear I am explaining only about one used in GoDaddy cPanel and is Apache server, for Nginx pleaser refer general guideline in link:- https://github.com/Open-Web-Development/acme.sh/blob/master/README.md 
+2. You **MUST use below command** to copy the Certificate to the target files, **DO NOT use the Certificate** files in `~/.acme.sh/` folder, they are for internal use only, the folder structure may change in the future.
+3. Also it will automatically renewed after 60 or 90 days(depend on config | optional). **This point is Not sure whether work GoDaddy (Till date), For most of the shared hosting toot access is not present for triggers `reloadcmd` option.. So any way try and follow next manual part (In 4th) there it will work.  
 
-___
-
-> `acme.sh --install-cert -d ratingbazaar.com \
+```bash
+acme.sh --install-cert -d example.com \
 --ca-file ca.cer \
---cert-file      ratingbazaar.com.cer  \
---key-file       ratingbazaar.com.key \
+--cert-file      example.com.cer  \
+--key-file       example.com.key \
 --fullchain-file fullchain.cer \
---reloadcmd     "service apache2 force-reload" `
+--reloadcmd     "service apache2 force-reload" 
 
-___
+```
