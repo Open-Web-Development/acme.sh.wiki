@@ -14,11 +14,22 @@ you can download the PuTTY from,
    Line:- https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
 
 ## Get Login Credentials
+1. You can get your **Login ID** and **IP address** details from you cPanel. Refer Below Image
+2. Make sure to enable SSH, By clicking on **manage** as shown below.
+3. Click on cPanel Admin to go to cPanel dashboard of your server.
 
+![Selection](https://github.com/Open-Web-Development/Wiki_Images/blob/main/acme_Wiki/Ebable_SSH.PNG)
 
+## Login using PuTTY
+1. After install PuTTY, Please open same.
+2. Provide your server IP address and keep port as *22* (you can see same while click **manage** for enabling enable SSH.
+3. Click Open after updating the fields accordingly.
+4. Now In PuTTY provide your cPanel user name and passwords. ( Please note passwords will not appear while typing).
+![PuTTY](https://github.com/Open-Web-Development/Wiki_Images/blob/main/acme_Wiki/PuTTY.PNG)
 
+## LLS Certificate generation and Configuration
 
-
+Please follow the below steps...
 
 ### 1. Downloads "acme.sh" from git to your server and  Install from git.
  Run below comments from root folder after login using **PuTTY**
@@ -34,7 +45,7 @@ The installer will perform 3 actions:
 1. Create and copy `acme.sh` to your home dir (`$HOME`): `~/.acme.sh/`.
 All certs will be placed in this folder too.
 2. Create alias for: `acme.sh=~/.acme.sh/acme.sh`.
-3. Create daily cron job to check and renew the certs if needed.
+3. Create daily cron job to check and renew the certs if needed. It could be better if you can set it for 1 Day...
 
 
 
@@ -71,3 +82,30 @@ acme.sh --install-cert -d example.com \
 --reloadcmd     "service apache2 force-reload" 
 
 ```
+> In Most of the GoDaddy shared server you will get below error as shown in image.
+
+![Server Error](https://github.com/Open-Web-Development/Wiki_Images/blob/main/acme_Wiki/3_Server%20Error.PNG)
+
+### 4. Add certificate Manually using cPanel.
+1. This stem most probably needs to repeat after 60 Days, Because in GoDaddy at present step 3 use to fail..
+2. New certificate may regenerate because of daily cron job.
+3. Go to path `/home/example/acme.sh` as shown below using cPanel
+4. Click view for all below files and keep open in separate tabs.
+![Path](https://github.com/Open-Web-Development/Wiki_Images/blob/main/acme_Wiki/Folder%20Path.png)
+
+5. Open the fields where we and input the required keys for SSL, as shone below
+
+![SSL key](https://github.com/Open-Web-Development/Wiki_Images/blob/main/acme_Wiki/SSL_Selection.png)
+
+6. Select Domain,
+7. Copy full content of the file in to the respective field. **Please make sure to copy entire content of each file.**
+    * Certificate: (CRT) ==> copy content of  `example.com.cer` file
+    * Private Key (KEY)  ==> copy content of  `example.com.key` file
+    * Certificate Authority Bundle: (CABUNDLE)  ==> copy content of  `ca.cer` file
+![Copy](https://github.com/Open-Web-Development/Wiki_Images/blob/main/acme_Wiki/Copy_Locatation.png)
+
+8. Now select **Install Certificate**, And you can see a Pope-up saying its successful.. 
+
+> Note:- Foe WordPress website, please make sure to change site address to _https://www.example.com/_ , else will not work..
+
+Hope Its helpful ....
